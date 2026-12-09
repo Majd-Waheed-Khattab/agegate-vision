@@ -1,0 +1,14 @@
+opencv-python-headless
+numpy
+torch
+transformers
+timm==0.9.16
+insightface
+onnxruntime
+mivolo @ git+https://github.com/WildChlamydia/MiVOLO.git
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+streamlit
+pytest
