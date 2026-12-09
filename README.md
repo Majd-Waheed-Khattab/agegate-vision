@@ -4,7 +4,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20GPU-EE4C2C?logo=pytorch&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
-![CI](https://github.com/Majd-Waheed-Khattab/agegate-vision/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Majd-Waheed-Khattab/agegate-vision/actions/workflows/ci.yaml/badge.svg)
 
 A production-structured computer vision service for **age-tier classification and gender estimation** with **Privacy-by-Design** controls. Built by combining **InsightFace (`buffalo_l`)** for robust face detection and **MiVOLO V2** (face + upper-body dual-input transformer) for high-accuracy age/gender estimation.
 
