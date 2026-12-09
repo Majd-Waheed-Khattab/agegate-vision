@@ -10,18 +10,26 @@ A production-structured computer vision service for **age-tier classification an
 
 ---
 
+## 📸 Live Demo (`minors_only` Privacy Mode)
+
+![AgeGate Vision Demo](assets/demo.jpeg)
+
+> *In `minors_only` mode, faces estimated under the configured age threshold are automatically blurred in real time, while adult faces remain visible and only aggregate metrics are logged to SQLite.*
+
+---
+
 ## ✨ Key Features
 
-* **Dual-Stage Vision Pipeline:** Uses InsightFace (`SCRFD` via `buffalo_l`) for face detection and extracts both face and estimated upper-body crops to feed into `MiVOLO V2`.
-* **Privacy-by-Design Modes:**
-  * `minors_only` *(Default)*: Automatically applies adaptive Gaussian blur to faces estimated under the configured age limit.
-  * `all_faces`: Anonymizes all detected faces while preserving aggregate analytics.
-  * `none`: Raw annotated output for internal debugging.
-* **Three-Tier Risk Classification:** Categorizes detections into `MINOR` (`< age_limit`), `CHECK` (borderline buffer, e.g., `18–20`), and `ADULT` (`> 20`).
-* **REST API & Interactive Docs:** Built with **FastAPI** and **Pydantic** validation, returning either structured JSON (`/analyze`) or annotated JPEG images (`/analyze/image`).
-* **Lightweight Audit Logging:** Persists aggregate scan metrics (counts, latency, privacy mode) in **SQLite** without storing raw user images or face crops.
-* **Cloud & Offline-First Flexibility:** Loads models automatically from Hugging Face Hub or runs 100% offline from local weights via `.env` configuration.
-* **Containerized & Tested:** Includes `Dockerfile`, `pytest` unit tests, and **GitHub Actions CI**.
+- **Dual-Stage Vision Pipeline:** Uses InsightFace (`SCRFD` via `buffalo_l`) for face detection and extracts both face and estimated upper-body crops to feed into `MiVOLO V2`.
+- **Privacy-by-Design Modes:**
+  - `minors_only` *(Default)*: Automatically applies adaptive Gaussian blur to faces estimated under the configured age limit.
+  - `all_faces`: Anonymizes all detected faces while preserving aggregate analytics.
+  - `none`: Raw annotated output for internal debugging.
+- **Three-Tier Risk Classification:** Categorizes detections into `MINOR` (`< age_limit`), `CHECK` (borderline buffer, e.g., `18–20`), and `ADULT` (`> 20`).
+- **REST API & Interactive Docs:** Built with **FastAPI** and **Pydantic** validation, returning either structured JSON (`/analyze`) or annotated JPEG images (`/analyze/image`).
+- **Lightweight Audit Logging:** Persists aggregate scan metrics (counts, latency, privacy mode) in **SQLite** without storing raw user images or face crops.
+- **Cloud & Offline-First Flexibility:** Loads models automatically from Hugging Face Hub or runs 100% offline from local weights via `.env` configuration.
+- **Containerized & Tested:** Includes `Dockerfile`, `pytest` unit tests, and **GitHub Actions CI**.
 
 ---
 
@@ -38,20 +46,3 @@ InsightFace (buffalo_l) ──► Face Bounding Boxes + Confidence
         │
         ▼
 Face & Upper-Body Crop Extraction
-        │
-        ▼
-MiVOLO V2 (PyTorch) ──► Estimated Age & Gender
-        │
-        ▼
-Age-Tier Classifier (MINOR / CHECK / ADULT)
-        │
-        ├──► Privacy Renderer (Adaptive Gaussian Blur + Annotations) ──► JPEG / UI
-        └──► SQLite StorageManager (Zero-Image Audit Metrics) ──► GET /logs
-
-        ---
-
-## 📸 Live Demo (`minors_only` Privacy Mode)
-
-![AgeGate Vision Demo](assets/demo.jpeg)
-
-> *In `minors_only` mode, faces estimated under the configured age threshold are automatically blurred in real time, while adult faces remain visible and only aggregate metrics are logged to SQLite.*
