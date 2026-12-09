@@ -47,3 +47,11 @@ Age-Tier Classifier (MINOR / CHECK / ADULT)
         │
         ├──► Privacy Renderer (Adaptive Gaussian Blur + Annotations) ──► JPEG / UI
         └──► SQLite StorageManager (Zero-Image Audit Metrics) ──► GET /logs
+
+        ---
+
+## 📸 Live Demo (`minors_only` Privacy Mode)
+
+![AgeGate Vision Demo](assets/demo.jpeg)
+
+> *In `minors_only` mode, faces estimated under the configured age threshold are automatically blurred in real time, while adult faces remain visible and only aggregate metrics are logged to SQLite.*
